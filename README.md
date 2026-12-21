@@ -1,0 +1,43 @@
+# Academic Writing Skills (YSU Master's Thesis Customized Edition)
+
+基于开源项目 [`WenyuChiou/academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)（`academic-writing-skills-zh-cn` 简体中文版）深度定制的 **燕山大学机械硕士学位论文（车辆工程）专属 AI 写作与排版技能包**。
+
+## 定制新增核心能力
+
+1. **燕山大学专业学位硕士学位论文官方格式规范**（[references/ysu-master-thesis-spec.md](references/ysu-master-thesis-spec.md)）：
+   - 精确提取自燕山大学专业学位硕士学位论文 Word 模板（学校代码 `10216`，机械硕士·车辆工程）。
+   - 完整覆盖 A4 页面边距（上下 3.0 cm、左右 2.8 cm）、奇偶页不同双横线页眉（偶数页 `燕山大学机械硕士学位论文`，奇数页当前章名）、各级标题黑体字号（章小二 18 pt / 节小三 15 pt / 条四号 14 pt）、正文宋体+Times New Roman 小四 12 pt（首行缩进 2 字符，行距 ≥ 22 pt）、按章编号（`第1章`、`图1-1`、`表6-1`、`(4-11)`）、三线表线宽（顶底 1.5 pt / 表头 1.0 pt）与续表、每页 `①` 起脚注、摘要（500~650 字）与结论（≤ 2 000 字）写作红线及 GB/T 7714 参考文献规范。
+2. **MathType 7.0 默认 `Math` 样式全自动转换与零错校验**：
+   - 强制所有独立与行内公式采用原生 **MathType 7.0 (`Equation.DSMT4`)** 编写，统一使用默认 `Math` 样式。
+   - 严格禁止花体字（`\mathcal`）、黑板粗体（`\mathbb`）、粗体（`\mathbf`/`\boldsymbol`）、`\succeq`/`\preceq`、`\begin{aligned}` 及行内 `$[`；大于等于/小于等于统一采用平底 `\ge` / `\le`。
+   - 附带一键转换脚本 [scripts/convert_mathtype.ps1](scripts/convert_mathtype.ps1) 与预检/红字 WMF 自动核查脚本 [scripts/verify_mathtype_wmf.py](scripts/verify_mathtype_wmf.py)。
+3. **专业术语首次中英文全称规范**：
+   - 全文首次出现英文专业术语或缩写时强制标注 `规范中文全称（English Full Name, ABBR）`，锁定常用标准译名（如“克拉美–罗不等式”），后续保持全文一致。
+4. **出版级科研绘图规范**：
+   - 300 DPI（或矢量 PDF/SVG）、宋体（`SimSun`）+ `Times New Roman / STIX`、刻度朝内、无图内总标题、逐张视觉零遮挡核查。
+
+## 在 Antigravity / Claude Code / Cursor 中安装使用
+
+将本仓库克隆到全局 Agent 技能目录即可自动生效：
+
+```bash
+# Windows (Antigravity 全局技能目录)
+git clone https://github.com/<你的GitHub用户名>/<你的仓库名>.git "$HOME/.agents/skills/academic-writing-skills-zh-cn"
+```
+
+## 常用脚本命令
+
+```powershell
+# 1. Word 草稿公式合规预检（拦截花体字、\mathbf、aligned、$[ 等）
+python scripts/verify_mathtype_wmf.py --mode preflight draft.docx
+
+# 2. 批量将 Word 草稿中的所有 \[...\] 与 $...$ 转换为原生 MathType 7.0 对象
+powershell -ExecutionPolicy Bypass -File scripts/convert_mathtype.ps1 -InputPath draft.docx -OutputPath final_mt.docx
+
+# 3. 转换后自动检测 0 红字报错 WMF 与 0 残留符号
+python scripts/verify_mathtype_wmf.py --mode post final_mt.docx
+```
+
+## 致谢与许可
+
+上游核心学术写作框架来自 [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills)，本仓库在其基础上扩展了燕山大学机械硕士学位论文模板叠加层与 MathType 7.0 自动化工具链。
