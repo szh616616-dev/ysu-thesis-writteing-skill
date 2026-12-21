@@ -1,6 +1,10 @@
-﻿# Academic Writing Skills (YSU Master's Thesis Customized Edition)
+# Academic Writing Skills (YSU Master's Thesis Customized Edition)
 
 基于开源项目 [`WenyuChiou/academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)（`academic-writing-skills-zh-cn` 简体中文版）深度定制的 **燕山大学机械硕士学位论文（车辆工程）专属 AI 写作与排版技能包**。
+
+> [!IMPORTANT]
+> **协作者必读**：任何向本仓库提交修改的协作者或贡献者，请先阅读并严格遵守 [**协作修改与提交规范（CONTRIBUTING.md）**](CONTRIBUTING.md)！
+> 核心红线：**改前必先 `git pull --rebase` · 严禁对 `main` 强推 · 推荐建分支提 PR 审核 · Commit 按 `<type>(<scope>): <说明>` 书写 · 严禁上传个人姓名/本机路径/论文原稿。**
 
 ## 定制新增核心能力
 
@@ -18,12 +22,19 @@
 
 ## 在 Antigravity / Claude Code / Cursor 中安装使用
 
-将本仓库克隆到全局 Agent 技能目录即可自动生效：
+将本仓库克隆到全局 Agent 技能目录，新开对话即可自动生效：
+
+```powershell
+# Windows (Antigravity 全局技能目录)
+git clone https://github.com/szh616616-dev/ysu-thesis-writteing-skill.git "$HOME\.agents\skills\academic-writing-skills-zh-cn"
+```
 
 ```bash
-# Windows (Antigravity 全局技能目录)
-git clone https://github.com/szh616616-dev/ysu-thesis-writteing-skill.git "$HOME/.agents/skills/academic-writing-skills-zh-cn"
+# macOS / Linux (Antigravity 全局技能目录)
+git clone https://github.com/szh616616-dev/ysu-thesis-writteing-skill.git ~/.agents/skills/academic-writing-skills-zh-cn
 ```
+
+> 使用 Claude Code / Codex 时，可将克隆目标路径替换为 `~/.claude/skills/ysu-thesis-writing-skill` 或 `~/.codex/skills/ysu-thesis-writing-skill`。
 
 ## 常用脚本命令
 
@@ -37,6 +48,16 @@ powershell -ExecutionPolicy Bypass -File scripts/convert_mathtype.ps1 -InputPath
 # 3. 转换后自动检测 0 红字报错 WMF 与 0 残留符号
 python scripts/verify_mathtype_wmf.py --mode post final_mt.docx
 ```
+
+## 协作修改与提交规范
+
+本项目欢迎同门及燕山大学同学共同完善！提交任何改动前，请务必查阅完整的 [**CONTRIBUTING.md**](CONTRIBUTING.md) 并遵循以下要点：
+
+1. **先同步再修改**：动手前执行 `git pull --rebase`，建议新建分支（如 `feat/xxx`、`fix/xxx`）并提 Pull Request（PR）审核合并，**禁止对 `main` 强推**。
+2. **规范 Commit 信息**：统一采用 `<type>(<scope>): <说明>`（如 `feat(ysu-spec): 补充某学院模板细则`、`fix(mathtype): 修复公式校验边界`）。
+3. **分文件协作减少冲突**：其他学院或专业差异规范请新建 `references/ysu-<学院或专业>-overlay.md`，避免直接覆盖现有通用模板。
+4. **严格保护隐私**：严禁上传个人姓名、学号、导师姓名、本机绝对路径及个人论文 `.docx`/`.pdf` 原稿。
+5. **PR 自动校验**：提交 PR 时请如实填写系统自动加载的 PR 模板并勾选全部自检项。
 
 ## 致谢与许可
 
