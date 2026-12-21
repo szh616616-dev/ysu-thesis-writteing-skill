@@ -22,7 +22,7 @@
 
 ```bash
 # Windows (Antigravity 全局技能目录)
-git clone https://github.com/szh616616-dev/ysu-thesis-writing-skill.git "$HOME/.agents/skills/academic-writing-skills-zh-cn"
+git clone https://github.com/szh616616-dev/ysu-thesis-writteing-skill.git "$HOME/.agents/skills/academic-writing-skills-zh-cn"
 ```
 
 ## 常用脚本命令
