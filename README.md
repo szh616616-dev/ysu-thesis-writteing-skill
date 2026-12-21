@@ -1,4 +1,4 @@
-# Academic Writing Skills (YSU Master's Thesis Customized Edition)
+﻿# Academic Writing Skills (YSU Master's Thesis Customized Edition)
 
 基于开源项目 [`WenyuChiou/academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)（`academic-writing-skills-zh-cn` 简体中文版）深度定制的 **燕山大学机械硕士学位论文（车辆工程）专属 AI 写作与排版技能包**。
 
@@ -22,7 +22,7 @@
 
 ```bash
 # Windows (Antigravity 全局技能目录)
-git clone https://github.com/<你的GitHub用户名>/<你的仓库名>.git "$HOME/.agents/skills/academic-writing-skills-zh-cn"
+git clone https://github.com/szh616616-dev/ysu-thesis-writing-skill.git "$HOME/.agents/skills/academic-writing-skills-zh-cn"
 ```
 
 ## 常用脚本命令
