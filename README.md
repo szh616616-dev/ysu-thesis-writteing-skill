@@ -1,6 +1,6 @@
 # Academic Writing Skills (YSU Master's Thesis Customized Edition)
 
-基于开源项目 [`WenyuChiou/academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)（`academic-writing-skills-zh-cn` 简体中文版）深度定制的 **燕山大学机械硕士学位论文（车辆工程）专属 AI 写作与排版技能包**。
+基于开源项目 [`WenyuChiou/academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills)（`academic-writing-skills-zh-cn` 简体中文版）与 [`ChipsAhoyM/dissertation-polisher-zh`](https://github.com/ChipsAhoyM/dissertation-polisher-zh) 深度融合定制的 **燕山大学机械硕士学位论文（车辆工程）全流程写作、润色、去 AI 痕迹与排版技能包**。
 
 > [!IMPORTANT]
 > **协作者必读**：任何向本仓库提交修改的协作者或贡献者，请先阅读并严格遵守 [**协作修改与提交规范（CONTRIBUTING.md）**](CONTRIBUTING.md)！
@@ -17,8 +17,11 @@
    - 附带一键转换脚本 [scripts/convert_mathtype.ps1](scripts/convert_mathtype.ps1) 与预检/红字 WMF 自动核查脚本 [scripts/verify_mathtype_wmf.py](scripts/verify_mathtype_wmf.py)。
 3. **专业术语首次中英文全称规范**：
    - 全文首次出现英文专业术语或缩写时强制标注 `规范中文全称（English Full Name, ABBR）`，锁定常用标准译名（如“克拉美–罗不等式”），后续保持全文一致。
-4. **出版级科研绘图规范**：
-   - 300 DPI（或矢量 PDF/SVG）、宋体（`SimSun`）+ `Times New Roman / STIX`、刻度朝内、无图内总标题、逐张视觉零遮挡核查。
+4. **出版级科研绘图规范（燕大经典国标风格）**：
+   - 单子图 4:3（300 DPI），双子图 Word 并排居中 + 原生五号宋体 `(a)/(b)` 分图题；L 型去上右边框黑轴、无背景网格线、国标斜杠单位（如 `横向坐标 Y/mm`、`RMSE/N`）、MATLAB/Origin 经典配色与直角黑框图例。
+5. **中文学位论文深度润色、去 AI 痕迹与审阅报告**（[references/zh-dissertation-polisher.md](references/zh-dissertation-polisher.md)）：
+   - 融合 `dissertation-polisher-zh` 精华规则并完成燕山大学模板消歧（章号 `第X章`、图 `图X-Y`、表 `表X-Y`、摘要 500~650 字分号关键词、结论 ≤ 2 000 字）。
+   - 支持 `.docx`/`.doc`/`.pdf`/`.tex` 与文本粘贴，自动执行八条核心润色规则（灭“我们”、删 AI 填充词、校准“本文/本章/本节”作用域、破机械三段式、章节衔接、术语一致、精确动词、量化表述）、A/B 类论文专项检测、跨章术语/符号/GB/T 7714 参考文献一致性审计，并生成 70 分制结构化 `{文件名}_审阅报告.md`。
 
 ## 在 Antigravity / Claude Code / Cursor 中安装使用
 
@@ -61,4 +64,4 @@ python scripts/verify_mathtype_wmf.py --mode post final_mt.docx
 
 ## 致谢与许可
 
-上游核心学术写作框架来自 [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills)，本仓库在其基础上扩展了燕山大学机械硕士学位论文模板叠加层与 MathType 7.0 自动化工具链。
+上游核心学术写作框架来自 [WenyuChiou/academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills)，中文学位论文去 AI 痕迹与逐章审阅工作流融合自 [ChipsAhoyM/dissertation-polisher-zh](https://github.com/ChipsAhoyM/dissertation-polisher-zh)，本仓库在二者基础上完成了燕山大学机械硕士学位论文模板消歧整合与 MathType 7.0 自动化工具链扩展。

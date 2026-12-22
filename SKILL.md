@@ -1,6 +1,6 @@
 ---
 name: academic-writing-skills-zh-cn
-description: "为学术论文（含燕山大学专业学位硕士学位论文定制规范）建立研究定位与大纲、规划并修订相互衔接的段落，确保主张与证据一致，并严格执行燕山大学机械硕士论文排版模板、MathType 7.0 默认 Math 样式公式（禁花体字与粗体）、首次出现专业术语中英文全称标注及 300 DPI 科研绘图标准。适用于起草、实质修订、校对、跨文件整合与 Word/MathType 自动化排版交付。"
+description: "为学术论文（含燕山大学专业学位硕士学位论文定制规范）提供起草、实质修订、中文学位论文深度润色、去 AI 痕迹、跨章规范审计与 Markdown 审阅报告生成，确保主张与证据一致，并严格执行燕山大学机械硕士论文排版模板、MathType 7.0 默认 Math 样式公式（禁花体字与粗体、18.19/36.38字符制表位）、五号字三线表、首次出现专业术语中英文全称标注及燕大经典国标 300 DPI 科研绘图标准。适用于起草、润色、去 AI 痕迹、审阅、校对、跨文件整合与 Word/MathType 自动化排版交付。"
 ---
 
 > 本档为 academic-writing-skills 的简体中文指引。同一功能只需选一种语言入口；指引语言不改变作者指定的稿件或交付语言。程式、schema 与英文写作范例保留原文。
@@ -25,6 +25,7 @@ description: "为学术论文（含燕山大学专业学位硕士学位论文定
 2. **公式强制 MathType 7.0 原生对象与默认 `Math` 样式**：Word 文档中全部独立与行内公式均须转换为原生 **MathType 7.0 (`Equation.DSMT4`)** 对象；严禁使用花体字（`\mathcal`）、黑板粗体（`\mathbb`）、粗体（`\mathbf`/`\boldsymbol`）、`\succeq`/`\preceq`、`\begin{aligned}` 及行内 `$[`；全部字母采用普通字母由 MathType 默认 `Math` 样式渲染，关系符统一平底 `\ge` / `\le`。交付前须依次执行 `scripts/verify_mathtype_wmf.py --mode preflight`、`scripts/convert_mathtype.ps1` 与 `scripts/verify_mathtype_wmf.py --mode post`，确保 **0 红字报错 WMF** 与 **0 残留 `$`/`\[`**。
 3. **专业术语首次出现中英文全称规范**：全文首次出现英文专业术语或缩写时，必须写作 `规范中文全称（English Full Name, 缩写）`（无缩写时为 `规范中文全称（English Full Name）`），锁定标准译名（如“克拉美–罗不等式”而非“克拉默–拉奥”），后续全文保持一致。
 4. **出版级科研结果图规范（燕大经典国标风格）**：单子图 `4:3`（300 DPI），双子图 Word 并排居中并由 Word 原生五号宋体写 `(a)/(b)` 分图题；普通曲线/散点/柱状图采用**去上右边框 L 型黑轴、无背景网格线、朝内刻度、国标斜杠单位（如 `横向坐标 Y/mm`、`RMSE/N`）、MATLAB/Origin 经典纯色配色及直角黑框白底图例**，中文宋体（`SimSun`）+ 英文/数学 `Times New Roman / STIX`，每张生成图须经视觉核查确认无遮挡、无裁剪后方可嵌入文档。
+5. **中文学位论文深度润色与去 AI 痕迹模式（融合 `dissertation-polisher-zh`）**：当用户要求对中文硕博论文（`.docx`/`.doc`/`.pdf`/`.tex` 或粘贴文本）进行**润色、去 AI 痕迹、规范检查、跨章一致性审计或生成 Markdown 审阅报告**时，必须载入并执行 [zh-dissertation-polisher.md](references/zh-dissertation-polisher.md)（严格执行“灭‘我们’、清 AI 填充词、校准‘本文/本章/本节’作用域、破机械三段式、强化章节衔接、统一术语与符号、精确动词、量化表述”八条核心规则及 A1–A8 / B 类论文专用检查，所有格式红线已与燕山大学官方模板完成消歧；文件输入模式默认在同目录生成 `{文件名}_审阅报告.md`）。
 
 <a id="route-the-task"></a>
 ## 任务分流
@@ -36,6 +37,7 @@ description: "为学术论文（含燕山大学专业学位硕士学位论文定
 | 单句或单段落修改 | 零配置轻量模式 | 仅修订请求区段；检查局部语义、连贯与已引用术语；不生成配置文件 |
 | 核心章节或单章编修 | 限定范围轻量模式（新草稿含蓝图） | 若跨章节起草或委派编辑则使用 `scripts/build_context_envelope.py`；不重跑全篇审查 |
 | 全文或修回投稿文件包 | 受管项目＋四轮审查 | 完整对齐、跨档同步、`scripts/manuscript_check.py` 与交付前检查 |
+| 中文学位论文润色 / 去 AI 痕迹 / 审阅报告 | 学位论文润色审阅模式 | 载入 [zh-dissertation-polisher.md](references/zh-dissertation-polisher.md)，按八条核心规则与 A/B 类模式逐章审计并输出 `{文件名}_审阅报告.md` |
 
 有界限的文字工作使用 **lightweight mode**；全文整合、随附文件协调或发布认证使用 **managed-project mode**。在受管项目中进行局部工作时沿用既有脉络，切勿将段落编修扩大为全篇审查。依 [lifecycle-and-routing.md](references/lifecycle-and-routing.md) 分流检查项目。
 
